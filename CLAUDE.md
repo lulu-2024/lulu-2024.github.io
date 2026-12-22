@@ -37,14 +37,12 @@ In the Projects section, find the right category tag and add a card:
 
 ```html
 <div class="project-card" data-project="keyname" data-category="分类">
-  <div class="project-card-img" style="background: linear-gradient(135deg, #颜色1, #颜色2);">
-    <img src="" alt="" style="display:none;height:64px;object-fit:contain" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-    <span>卡片上显示的名称</span>
-  </div>
+  <!-- 截图放进 images/projects/，会自动压暗当背景；没有截图就写 background-image: linear-gradient(135deg, #颜色1, #颜色2); -->
+  <div class="project-card-img" style="background-image: url('images/projects/图片名.jpg');"></div>
   <div class="project-card-body">
     <h3>项目标题</h3>
     <p>一句话简介</p>
-    <span class="project-card-link">View Project &rarr;</span>
+    <button type="button" class="project-card-link">View Project</button>
   </div>
 </div>
 ```

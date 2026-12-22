@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initTiltCards();
   initSmoothScroll();
-  initCarousel();
   initProjectFilters();
   initProjectModal();
 });
@@ -21,9 +20,9 @@ function initTypewriter() {
   if (!el) return;
 
   const roles = [
-    'AI Enthusiast.',
-    'Problem Solver.',
-    'Lifelong Learner.'
+    'an AI Enthusiast.',
+    'a Problem Solver.',
+    'a Lifelong Learner.'
   ];
 
   let roleIndex = 0;
@@ -113,18 +112,21 @@ function initMobileMenu() {
   if (!hamburger || !navLinks) return;
 
   hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
+    const open = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
   });
 
   navItems.forEach(item => {
     item.addEventListener('click', () => {
       navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
     });
   });
 
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.nav-links') && !e.target.closest('.hamburger')) {
       navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
     }
   });
 }
@@ -156,7 +158,7 @@ function initTiltCards() {
 
 /* ----- Smooth Scroll for Anchor Links ----- */
 function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  document.querySelectorAll('a[href^="#"]:not(#modalLink)').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
       e.preventDefault();
       const target = document.querySelector(anchor.getAttribute('href'));
@@ -167,37 +169,6 @@ function initSmoothScroll() {
       }
     });
   });
-}
-
-/* ----- Tech Stack Carousel (Auto-scroll) ----- */
-function initCarousel() {
-  var track = document.getElementById('skillsTrack');
-  if (!track) return;
-
-  var speed = 2.5;       // pixels per frame
-  var paused = false;
-  var animId;
-
-  function scroll() {
-    if (!paused) {
-      track.scrollLeft += speed;
-      // Loop: when reaching the end, jump back to start
-      if (track.scrollLeft >= track.scrollWidth - track.clientWidth) {
-        track.scrollLeft = 0;
-      }
-    }
-    animId = requestAnimationFrame(scroll);
-  }
-
-  // Pause on hover
-  track.addEventListener('mouseenter', function () { paused = true; });
-  track.addEventListener('mouseleave', function () { paused = false; });
-
-  // Also pause on touch
-  track.addEventListener('touchstart', function () { paused = true; });
-  track.addEventListener('touchend', function () { paused = false; });
-
-  animId = requestAnimationFrame(scroll);
 }
 
 /* ----- Project Filters ----- */
@@ -239,7 +210,7 @@ function initProjectModal() {
   var projects = {
     cs50: {
       title: 'CS50 Finance',
-      img: '',
+      img: 'images/projects/cs50-finance.svg',
       desc: 'As part of CS50\'s web track, I was tasked with building this mock trading platform. The user has to initially create an account, after which their account will be credited with 10,000 (imaginary) dollars. Using this amount, the user can purchase a particular stock listed on the New York Stock Exchange (NYSE), by entering the stock\'s symbol on the \'buy\' page. The trade is executed at real-time prices which are updated by querying IEX\'s API. The user can view their portfolio and even sell a particular stock from their holdings, at the current rate.',
       tags: ['Python', 'Flask', 'SQLite', 'HTML/CSS'],
       link: 'https://github.com/lulu-2024/CS50-Finance',
@@ -263,7 +234,7 @@ function initProjectModal() {
     },
     germancredit: {
       title: 'German Credit Analysis',
-      img: '',
+      img: 'images/projects/german-credit.jpg',
       desc: 'An end-to-end machine learning pipeline on the German Credit Dataset (1,000 loan applicants). The project covers exploratory data analysis, data cleaning, and preprocessing including one-hot encoding and log transformations. KMeans clustering with the elbow method groups customers into segments, PCA visualizes these clusters in 2D, and an XGBoost classifier with Stratified K-Fold CV and GridSearchCV predicts credit risk. The workflow demonstrates both unsupervised and supervised learning applied to a real-world credit scoring problem.',
       tags: ['Python', 'XGBoost', 'KMeans', 'PCA', 'Credit Risk', 'Scikit-learn'],
       link: 'https://github.com/lulu-2024/German-Credit-Analysis',
@@ -271,7 +242,7 @@ function initProjectModal() {
     },
     toys: {
       title: 'Maven Toys Sales Analysis',
-      img: '',
+      img: 'https://github.com/user-attachments/assets/0b241ab4-7eec-41e3-9ede-340187bc36d8',
       desc: 'A Power BI dashboard analyzing sales performance for Maven Toys, a fictional chain of toy stores. The dashboard visualizes revenue trends, profit margins, product category breakdowns, and store-level performance across multiple locations. Interactive filters allow users to drill into seasonal patterns, compare regional profitability, and identify top-selling products. Built to demonstrate data storytelling and dashboard design skills using Power BI.',
       tags: ['Power BI', 'Data Visualization', 'Dashboard', 'Sales Analytics'],
       link: 'https://github.com/lulu-2024/Maven-Toys-Sales-Analysis',
@@ -279,7 +250,7 @@ function initProjectModal() {
     },
     covid: {
       title: 'Global COVID-19 Analytics Dashboard',
-      img: '',
+      img: 'images/projects/covid.jpg',
       desc: 'A comprehensive SQL-based analysis of global COVID-19 data, exploring infection rates, mortality trends, and vaccination progress across countries and continents. The project uses advanced SQL queries including joins, CTEs, window functions, and aggregate operations to extract meaningful insights from large-scale pandemic datasets. Key findings include country-level case fatality rates, vaccination rollout analysis, and time-series trend visualization.',
       tags: ['SQL', 'Data Analysis', 'Tableau', 'COVID-19'],
       link: 'https://github.com/lulu-2024/COVID-Project',
@@ -308,19 +279,13 @@ function initProjectModal() {
         return;
       }
 
-      if (p.img) {
-        modalImg.style.background = '';
-        modalImg.innerHTML = '<img src="' + p.img + '" alt="' + p.title + '" style="width:100%;height:100%;object-fit:contain;padding:20px" onerror="this.style.display=\'none\';this.parentElement.style.background=\'' + p.gradient + '\';this.parentElement.innerHTML+=\'<span style=font-size:1.5rem;font-weight:700;color:#fff>' + p.title + '</span>\';">';
-      } else {
-        modalImg.style.background = p.gradient;
-        modalImg.innerHTML = '<span style="font-size:1.5rem;font-weight:700;color:#fff">' + p.title + '</span>';
-      }
+      // Image on top, gradient underneath as fallback
+      modalImg.style.backgroundImage = (p.img ? 'url("' + p.img + '"), ' : '') + p.gradient;
+      modalImg.textContent = p.img ? '' : p.title;
       modalTitle.textContent = p.title;
       modalDesc.textContent = p.desc;
       modalTags.innerHTML = p.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('');
 
-      // Set up the GitHub button with direct onclick for reliability
-      modalLink.setAttribute('onclick', 'window.open(\'' + p.link + '\', \'_blank\')');
       modalLink.href = p.link;
 
       modal.classList.add('open');
