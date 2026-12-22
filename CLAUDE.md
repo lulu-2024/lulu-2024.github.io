@@ -78,6 +78,8 @@ Optional fields:
 
 ### Step 4 — Deploy
 
+改过 `css/style.css` 或 `js/main.js` 时，把 `index.html` 里对应的 `?v=日期` 改成新的值，否则访客的浏览器可能继续用旧缓存。
+
 ```bash
 git add -A
 git commit -m "新增 XX 项目"
