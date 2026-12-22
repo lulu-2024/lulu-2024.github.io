@@ -20,9 +20,9 @@ function initTypewriter() {
   if (!el) return;
 
   const roles = [
-    'an AI Enthusiast.',
-    'a Problem Solver.',
-    'a Lifelong Learner.'
+    'AI Enthusiast',
+    'Problem Solver',
+    'Lifelong Learner'
   ];
 
   let roleIndex = 0;

@@ -103,9 +103,7 @@ button { font: inherit; cursor: pointer; }
 }
 
 .btn { padding: 0.8rem 1.75rem; }
-.btn-outline { background: transparent; box-shadow: inset 0 0 0 2px var(--teal); }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(83, 200, 239, 0.35); }
-.btn-outline:hover { box-shadow: inset 0 0 0 2px var(--highlight); color: var(--highlight); }
 
 /* ============================================================
    NAVIGATION
@@ -175,14 +173,14 @@ button { font: inherit; cursor: pointer; }
   justify-content: center;
   text-align: center;
   position: relative;
-  padding: var(--nav-height) 0 5rem;
+  padding: var(--nav-height) 0 0;
   background: var(--bg-hero);
 }
 
 .hero-name {
   width: fit-content;
   margin: 0 auto;
-  font-size: clamp(4rem, 14vw, 12rem);
+  font-size: clamp(4rem, 13vw, 14rem);
   font-weight: 500;
   line-height: 1.1;
   text-transform: uppercase;
@@ -193,28 +191,7 @@ button { font: inherit; cursor: pointer; }
   color: transparent;
 }
 
-.hero-role { font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 400; min-height: 1.6em; margin: 0.5rem 0; }
-.cursor { color: var(--highlight); animation: cursorBlink 0.7s step-end infinite; }
-@keyframes cursorBlink { 50% { opacity: 0; } }
-
-.hero-sub { color: var(--text-soft); margin-bottom: 2rem; }
-.hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-
-.scroll-indicator {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
-  color: var(--text-soft);
-}
-
-.scroll-line { width: 1px; height: 28px; background: linear-gradient(var(--teal), transparent); }
-
+.hero-role { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 500; min-height: 1.6em; margin-top: 1rem; }
 /* ============================================================
    ABOUT
    ============================================================ */
@@ -443,7 +420,6 @@ button { font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .cursor { animation: none; }
 }
 
 /* ============================================================
