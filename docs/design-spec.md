@@ -29,5 +29,5 @@ Poppins for everything; Montserrat for buttons and project card text.
 - **Contact**: vertical gradient, near-black to purple
 
 ## Breakpoints
-- 960px: About becomes one column
+- 960px: tighter navigation text
 - 639px: hamburger menu, smaller type and chips
