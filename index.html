@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261222">
+  <link rel="stylesheet" href="css/style.css?v=20261224">
 </head>
 <body>
 
@@ -92,6 +92,15 @@
 
       <div class="projects-grid reveal">
 
+        <div class="project-card" data-project="orion" data-category="analytics financial">
+          <div class="project-card-img" style="background-image: url('images/projects/orion-dashboard.jpg');"></div>
+          <div class="project-card-body">
+            <h3>Finance Dashboards With Claude</h3>
+            <p>FP&amp;A dashboard for Orion Industrial Group, built with Claude: KPIs, budget vs actual, divisional performance and operating costs.</p>
+            <button type="button" class="project-card-link">View Project</button>
+          </div>
+        </div>
+
         <div class="project-card" data-project="germancredit" data-category="financial">
           <div class="project-card-img" style="background-image: url('images/projects/german-credit.jpg');"></div>
           <div class="project-card-body">
@@ -141,7 +150,10 @@
         <h3 class="modal-title" id="modalTitle"></h3>
         <p class="modal-desc" id="modalDesc"></p>
         <div class="modal-tags" id="modalTags"></div>
-        <a href="#" class="btn btn-primary" id="modalLink" target="_blank" rel="noopener">View on GitHub</a>
+        <div class="modal-actions">
+          <a class="btn btn-primary" id="modalReport" target="_blank" rel="noopener" hidden>View Dashboard (PDF)</a>
+          <a href="#" class="btn btn-primary" id="modalLink" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
       </div>
     </div>
   </div>
@@ -225,6 +237,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261222"></script>
+  <script src="js/main.js?v=20261224"></script>
 </body>
 </html>

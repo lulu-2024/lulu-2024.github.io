@@ -63,10 +63,13 @@ keyname: {
 ```
 
 Optional fields:
+- `report: 'assets/file.pdf'` — adds a "View Dashboard (PDF)" button to the modal
 - `pdf: 'assets/file.pdf'` — clicking card opens PDF in new tab instead of modal
 - `html: 'pages/page.html'` — clicking card opens a custom HTML page
 
 ### Step 3 — Classify
+
+一个项目可以属于多个分类，用空格隔开：`data-category="analytics financial"`
 
 | `data-category` | 对应分类 |
 |------|------|

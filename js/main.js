@@ -184,7 +184,7 @@ function initProjectFilters() {
       var filter = btn.getAttribute('data-filter');
 
       cards.forEach(function (card) {
-        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+        if (filter === 'all' || card.getAttribute('data-category').split(' ').includes(filter)) {
           card.style.display = '';
         } else {
           card.style.display = 'none';
@@ -202,12 +202,22 @@ function initProjectModal() {
   var modalDesc = document.getElementById('modalDesc');
   var modalTags = document.getElementById('modalTags');
   var modalLink = document.getElementById('modalLink');
+  var modalReport = document.getElementById('modalReport');
   var modalClose = document.getElementById('modalClose');
 
   if (!modal) return;
 
   // Project data — add 'img' to replace gradient with an image
   var projects = {
+    orion: {
+      title: 'Finance Dashboards With Claude',
+      img: 'images/projects/orion-dashboard.jpg',
+      desc: 'A financial performance dashboard for Orion Industrial Group, created by briefing Claude as a senior FP&A specialist and connecting it to the group\'s financial Google Sheet. It covers KPI cards, revenue and profitability trends, actual versus budget, divisional performance, operating costs and data controls, with period and division filters. In Q1 FY27, revenue of $23.1M was 6.7% above budget, yet EBITDA margin reached only 10.0% against a 13.7% budget. A variance bridge traces the gap to gross margin rate, labour, overtime and other operating costs.',
+      tags: ['Claude', 'FP&A', 'Budget vs Actual', 'Variance Analysis', 'Google Sheets'],
+      link: 'https://github.com/lulu-2024/Finance-Dashboards-With-Claude',
+      report: 'assets/orion-financial-dashboard.pdf',
+      gradient: 'linear-gradient(135deg, #10243f, #1558c0)'
+    },
     cs50: {
       title: 'CS50 Finance',
       img: 'images/projects/cs50-finance.svg',
@@ -287,6 +297,8 @@ function initProjectModal() {
       modalTags.innerHTML = p.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('');
 
       modalLink.href = p.link;
+      modalReport.hidden = !p.report;
+      if (p.report) modalReport.href = p.report;
 
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
