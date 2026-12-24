@@ -212,7 +212,7 @@ function initProjectModal() {
     orion: {
       title: 'Finance Dashboards With Claude',
       img: 'images/projects/orion-dashboard.jpg',
-      desc: 'A financial performance dashboard for Orion Industrial Group, created by briefing Claude as a senior FP&A specialist and connecting it to the group\'s financial Google Sheet. It covers KPI cards, revenue and profitability trends, actual versus budget, divisional performance, operating costs and data controls, with period and division filters. In Q1 FY27, revenue of $23.1M was 6.7% above budget, yet EBITDA margin reached only 10.0% against a 13.7% budget. A variance bridge traces the gap to gross margin rate, labour, overtime and other operating costs.',
+      desc: 'A financial performance dashboard for Orion Industrial Group, a fictional company with sample data, created by briefing Claude as a senior FP&A specialist and connecting it to the group\'s financial Google Sheet. It covers KPI cards, revenue and profitability trends, actual versus budget, divisional performance, operating costs and data controls, with period and division filters. In Q1 FY27, revenue of $23.1M was 6.7% above budget, yet EBITDA margin reached only 10.0% against a 13.7% budget. A variance bridge traces the gap to gross margin rate, labour, overtime and other operating costs.',
       tags: ['Claude', 'FP&A', 'Budget vs Actual', 'Variance Analysis', 'Google Sheets'],
       link: 'https://github.com/lulu-2024/Finance-Dashboards-With-Claude',
       report: 'assets/orion-financial-dashboard.pdf',
