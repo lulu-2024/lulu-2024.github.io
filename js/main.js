@@ -176,6 +176,19 @@ function initProjectFilters() {
   var btns = document.querySelectorAll('.filter-btn');
   var cards = document.querySelectorAll('.project-card[data-category]');
   if (!btns.length) return;
+  var row = document.querySelector('.projects-grid');
+
+  // Tell the CSS how many cards share the row, so it can work out the overlap
+  function layoutRow() {
+    var visible = Array.from(cards).filter(function (c) { return c.style.display !== 'none'; });
+    row.style.setProperty('--n', visible.length);
+    cards.forEach(function (c) {
+      c.classList.toggle('is-first', c === visible[0]);
+      c.classList.toggle('is-last', c === visible[visible.length - 1]);
+    });
+    row.scrollLeft = 0;
+  }
+  layoutRow();
 
   btns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -190,6 +203,7 @@ function initProjectFilters() {
           card.style.display = 'none';
         }
       });
+      layoutRow();
     });
   });
 }

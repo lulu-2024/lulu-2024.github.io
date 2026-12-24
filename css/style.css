@@ -255,16 +255,26 @@ button { font: inherit; cursor: pointer; }
 .filter-btn:hover { color: var(--highlight); border-color: var(--highlight); }
 .filter-btn.active { color: #fff; font-weight: 500; background: var(--grad-button); border-color: transparent; }
 
+/* One overlapping row. --n (visible cards) is set in main.js; cards tuck under
+   each other just enough to fit, and the row scrolls once they would hide too much. */
 .projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.25rem;
+  --card: 280px;
+  --overlap: clamp(-140px, calc((100% - var(--n, 5) * var(--card)) / max(var(--n, 5) - 1, 1)), -36px);
+  display: flex;
+  width: min(100vw - 3rem, 1320px);
+  margin-left: 50%;
+  translate: -50%;
+  padding: 1rem 0 2.5rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--teal) transparent;
 }
 
-/* Tall portrait cards; extra projects wrap onto the next row */
 .project-card {
   position: relative;
   isolation: isolate;
+  flex: 0 0 var(--card);
+  margin-left: var(--overlap);
   min-height: 440px;
   display: flex;
   padding: 1.25rem 1rem;
@@ -273,8 +283,18 @@ button { font: inherit; cursor: pointer; }
   border-radius: var(--radius);
   overflow: hidden;
   cursor: pointer;
+  box-shadow: -0.75rem 0 1.75rem #000;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+
+/* Auto margins centre the row without cutting it off when it scrolls */
+.project-card.is-first { margin-left: auto; }
+.project-card.is-last { margin-right: auto; }
+
+/* Keep text inside the part the next card leaves visible */
+.project-card:not(.is-last) { padding-right: calc(1rem + min(-1 * var(--overlap) - 12px, 60px)); }
+
+.project-card:hover, .project-card:focus-within { z-index: 2; }
 
 .project-card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(100, 125, 238, 0.3); }
 
@@ -429,6 +449,7 @@ button { font: inherit; cursor: pointer; }
    RESPONSIVE
    ============================================================ */
 @media (max-width: 960px) {
+  .projects-grid { --overlap: -36px; }
   .nav-item { font-size: 0.9rem; letter-spacing: 0.02em; }
 }
 
@@ -440,7 +461,6 @@ button { font: inherit; cursor: pointer; }
   .skills-list { gap: 0.7rem; }
   .skill-chip { padding: 0.55rem 0.9rem; font-size: 1rem; border-radius: 15px; }
   .skill-chip img, .skill-chip svg { width: 24px; height: 24px; }
-  .project-card { min-height: 380px; }
   .contact-card { width: 100%; justify-content: center; }
 
   /* backdrop-filter would trap the fixed drawer inside the bar */

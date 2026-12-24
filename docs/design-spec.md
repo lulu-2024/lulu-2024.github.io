@@ -25,7 +25,7 @@ Poppins for everything; Montserrat for buttons and project card text.
 ## Components
 - **Panel** (`.panel`): black box, 2px teal border, 20px radius
 - **Skill chip** (`.skill-chip`): logo from `images/skills/` (Devicon, MIT) + name
-- **Project card**: tall portrait card, four per row on desktop, wraps; screenshot background under a 77% black layer
+- **Project card**: tall portrait card in one overlapping row (hover brings a card to the front; scrolls sideways when full); screenshot background under a 77% black layer
 - **Contact**: vertical gradient, near-black to purple
 
 ## Breakpoints
