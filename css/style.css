@@ -292,7 +292,7 @@ button { font: inherit; cursor: pointer; }
 .project-card.is-last { margin-right: auto; }
 
 /* Keep text inside the part the next card leaves visible */
-.project-card:not(.is-last) { padding-right: calc(1rem + min(-1 * var(--overlap) - 12px, 60px)); }
+.project-card:not(.is-last) { padding-right: calc(1rem + min(-1 * var(--overlap) - 12px, 80px)); }
 
 .project-card:hover, .project-card:focus-within { z-index: 2; }
 

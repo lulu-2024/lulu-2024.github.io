@@ -256,6 +256,14 @@ function initProjectModal() {
       link: '#',
       gradient: 'linear-gradient(135deg, #065f46, #059669)'
     },
+    invoice: {
+      title: 'Invoice Checker',
+      img: 'images/projects/invoice-checker.jpg',
+      desc: 'An accounts payable control exercise combining AI and Excel. An AI tool extracts the data from 20 sample invoice PDFs, and Excel formulas then run six checks on each one: the purchase order exists, the supplier matches, the amount matches, it is not a duplicate, the bank account matches the supplier record, and the VAT and total add up. The checks flag all six invoices with planted errors, including a changed bank account that could signal payment fraud. All companies, amounts and bank details are invented.',
+      tags: ['Excel', 'AI Data Extraction', 'Accounts Payable', 'Internal Controls', 'Fraud Detection'],
+      link: 'https://github.com/lulu-2024/Invoice-Checker',
+      gradient: 'linear-gradient(135deg, #14532d, #1f4e78)'
+    },
     germancredit: {
       title: 'German Credit Analysis',
       img: 'images/projects/german-credit.jpg',
